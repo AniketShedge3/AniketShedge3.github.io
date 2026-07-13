@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aniket Shedge | Portfolio</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cp-bg);
+      color: var(--cp-text);
+      font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--cp-link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--cp-text);
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 0.625rem;
+      background: var(--cp-accent);
+      color: var(--cp-accent-fg);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      background: var(--cp-surface);
+      box-shadow: 0 0 2px var(--cp-border), 0 1px 2px var(--cp-border);
+    }
+
+    .hero-main {
+      padding: 40px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      margin-bottom: 18px;
+      padding: 6px 12px;
+      border: 1px solid var(--cp-border);
+      border-radius: 999px;
+      background: var(--cp-accent-soft);
+      color: var(--cp-accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(2.35rem, 5vw, 4.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+    }
+
+    .intro {
+      max-width: 690px;
+      margin: 24px 0 0;
+      color: var(--cp-text-muted);
+      font-size: 1.12rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--cp-border);
+      border-radius: 0.625rem;
+      background: var(--cp-surface);
+      color: var(--cp-text);
+      font-weight: 700;
+    }
+
+    .button.primary {
+      border-color: var(--cp-accent);
+      background: var(--cp-accent);
+      color: var(--cp-accent-fg);
+    }
+
+    .button:hover {
+      text-decoration: none;
+      border-color: var(--cp-border-strong);
+    }
+
+    .button.primary:hover {
+      border-color: var(--cp-accent-hover);
+      background: var(--cp-accent-hover);
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px;
+      background: var(--cp-bg-elevated);
+    }
+
+    .metric {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--cp-border);
+    }
+
+    .metric:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.45rem;
+      line-height: 1.1;
+    }
+
+    .metric span {
+      color: var(--cp-text-muted);
+      font-size: 0.95rem;
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      letter-spacing: -0.03em;
+    }
+
+    .section-heading p {
+      max-width: 520px;
+      margin: 0;
+      color: var(--cp-text-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature {
+      padding: 22px;
+    }
+
+    .feature h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--cp-text-muted);
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      padding: 8px 11px;
+      border: 1px solid var(--cp-border);
+      border-radius: 999px;
+      background: var(--cp-surface-soft);
+      color: var(--cp-text-muted);
+      font-size: 0.92rem;
+    }
+
+    .project-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 22px;
+    }
+
+    .project h3,
+    .project p {
+      margin: 0;
+    }
+
+    .project p {
+      color: var(--cp-text-muted);
+    }
+
+    .footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--cp-border);
+      color: var(--cp-text-muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main {
+        padding: 28px;
+      }
+
+      .section-heading,
+      .project {
+        align-items: start;
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Aniket Shedge portfolio home">
+        <span class="brand-mark">A</span>
+        <span>Aniket Shedge</span>
+      </a>
+      <div class="nav-links">
+        <a href="#focus">Focus</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <section id="top" class="hero">
+      <div class="hero-main card">
+        <span class="eyebrow">Personal portfolio</span>
+        <h1>Building useful technology experiences with clarity and craft.</h1>
+        <p class="intro">
+          Hi, I am Aniket Shedge. This portfolio is a simple home for my work, projects,
+          and ways to connect. It is ready to customize with specific achievements,
+          case studies, and links.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#projects">View projects</a>
+          <a class="button" href="https://github.com/anshedge_microsoft">GitHub profile</a>
+          <a class="button" href="https://www.linkedin.com/in/human-amped-aniket-shedge/">LinkedIn profile</a>
+        </div>
+      </div>
+      <aside class="hero-side card" aria-label="Portfolio highlights">
+        <div class="metric">
+          <strong>Product-minded</strong>
+          <span>Focused on outcomes, adoption, and measurable impact.</span>
+        </div>
+        <div class="metric">
+          <strong>Hands-on</strong>
+          <span>Comfortable turning ideas into working demos and tools.</span>
+        </div>
+        <div class="metric">
+          <strong>Collaborative</strong>
+          <span>Clear communication across technical and business audiences.</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="focus" class="section">
+      <div class="section-heading">
+        <h2>Focus areas</h2>
+        <p>Use this section to highlight the themes that best represent your work.</p>
+      </div>
+      <div class="grid">
+        <article class="feature card">
+          <h3>AI and productivity</h3>
+          <p>Designing workflows and guidance that help people get meaningful value from modern AI tools.</p>
+          <div class="pill-list">
+            <span class="pill">Prompting</span>
+            <span class="pill">Enablement</span>
+            <span class="pill">Adoption</span>
+          </div>
+        </article>
+        <article class="feature card">
+          <h3>Technical problem solving</h3>
+          <p>Breaking down complex problems, building practical solutions, and documenting repeatable patterns.</p>
+          <div class="pill-list">
+            <span class="pill">Automation</span>
+            <span class="pill">Troubleshooting</span>
+            <span class="pill">Documentation</span>
+          </div>
+        </article>
+        <article class="feature card">
+          <h3>Community impact</h3>
+          <p>Sharing knowledge through sessions, playbooks, and hands-on support for teams and partners.</p>
+          <div class="pill-list">
+            <span class="pill">Training</span>
+            <span class="pill">Mentoring</span>
+            <span class="pill">Storytelling</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-heading">
+        <h2>Selected projects</h2>
+        <p>Replace these examples with links to your GitHub repos, demos, or write-ups.</p>
+      </div>
+      <div class="project-list">
+        <article class="project card">
+          <div>
+            <h3>Portfolio site</h3>
+            <p>A responsive GitHub Pages portfolio built with semantic HTML, clean CSS, and dark-mode support.</p>
+          </div>
+          <a class="button" href="https://github.com/anshedge_microsoft">Open GitHub</a>
+        </article>
+        <article class="project card">
+          <div>
+            <h3>Impact playbook</h3>
+            <p>A place to collect reusable guidance, lessons learned, and examples from high-impact work.</p>
+          </div>
+          <a class="button" href="#contact">Add details</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="section-heading">
+        <h2>Contact</h2>
+        <p>Connect through GitHub or LinkedIn.</p>
+      </div>
+      <div class="grid">
+        <article class="feature card">
+          <h3>Find me on GitHub</h3>
+          <p><a href="https://github.com/anshedge_microsoft">github.com/anshedge_microsoft</a></p>
+        </article>
+        <article class="feature card">
+          <h3>Connect on LinkedIn</h3>
+          <p><a href="https://www.linkedin.com/in/human-amped-aniket-shedge/">linkedin.com/in/human-amped-aniket-shedge</a></p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 Aniket Shedge. Built for GitHub Pages.</span>
+    </footer>
+  </main>
+</body>
+</html>
