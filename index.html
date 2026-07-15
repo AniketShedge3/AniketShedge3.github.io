@@ -70,35 +70,41 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
     body {
       margin: 0;
+      overflow-x: hidden;
       background: var(--cp-bg);
       color: var(--cp-text);
       font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
+      line-height: 1.5;
     }
 
     a {
-      color: var(--cp-link);
+      color: inherit;
       text-decoration: none;
     }
 
-    a:hover {
-      text-decoration: underline;
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--cp-border);
+      background: var(--cp-overlay);
+      backdrop-filter: blur(18px);
     }
 
-    .page {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 32px 20px 56px;
-    }
-
-    .nav {
+    .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 56px;
+      width: min(1160px, calc(100% - 32px));
+      min-height: 64px;
+      margin: 0 auto;
     }
 
     .brand {
@@ -106,13 +112,13 @@
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      color: var(--cp-text);
+      letter-spacing: -0.02em;
     }
 
     .brand-mark {
       display: grid;
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       place-items: center;
       border-radius: 0.625rem;
       background: var(--cp-accent);
@@ -121,75 +127,111 @@
 
     .nav-links {
       display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 0.95rem;
+      align-items: center;
+      gap: 8px;
+      color: var(--cp-text-muted);
+      font-size: 0.94rem;
+    }
+
+    .nav-links a {
+      border-radius: 999px;
+      padding: 8px 12px;
+      transition: background 220ms ease, color 220ms ease, transform 220ms ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--cp-accent-soft);
+      color: var(--cp-accent);
+      transform: translateY(-1px);
+    }
+
+    .section {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 96px 0;
     }
 
     .hero {
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 28px;
-      align-items: stretch;
-      margin-bottom: 28px;
+      min-height: calc(100vh - 64px);
+      place-items: center;
+      padding-top: 32px;
+      text-align: center;
     }
 
-    .card {
+    .hero-content {
+      position: relative;
+      isolation: isolate;
+      max-width: 980px;
+      padding: 72px 24px;
+    }
+
+    .hero-orb {
+      position: absolute;
+      inset: 12% 18%;
+      z-index: -1;
       border: 1px solid var(--cp-border);
-      border-radius: 16px;
-      background: var(--cp-surface);
-      box-shadow: 0 0 2px var(--cp-border), 0 1px 2px var(--cp-border);
-    }
-
-    .hero-main {
-      padding: 40px;
+      border-radius: 999px;
+      background: var(--cp-highlight);
+      box-shadow: var(--cp-shadow);
+      opacity: 0.9;
+      transform: translate3d(calc(var(--mx, 0) * 12px), calc(var(--my, 0) * 12px), 0) scale(1);
+      transition: transform 500ms ease;
     }
 
     .eyebrow {
       display: inline-flex;
       margin-bottom: 18px;
-      padding: 6px 12px;
       border: 1px solid var(--cp-border);
       border-radius: 999px;
-      background: var(--cp-accent-soft);
+      padding: 8px 14px;
+      background: var(--cp-panel);
       color: var(--cp-accent);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
     }
 
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
     h1 {
+      margin-bottom: 24px;
+      font-size: clamp(3.4rem, 10vw, 8.4rem);
+      line-height: 0.88;
+      letter-spacing: -0.08em;
+    }
+
+    .hero-copy {
       max-width: 760px;
-      margin: 0;
-      font-size: clamp(2.35rem, 5vw, 4.8rem);
-      line-height: 0.98;
-      letter-spacing: -0.06em;
-    }
-
-    .intro {
-      max-width: 690px;
-      margin: 24px 0 0;
+      margin: 0 auto;
       color: var(--cp-text-muted);
-      font-size: 1.12rem;
+      font-size: clamp(1.12rem, 2.3vw, 1.55rem);
     }
 
-    .actions {
+    .hero-actions {
       display: flex;
-      gap: 12px;
+      justify-content: center;
       flex-wrap: wrap;
-      margin-top: 28px;
+      gap: 12px;
+      margin-top: 34px;
     }
 
     .button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
-      padding: 10px 16px;
+      min-height: 46px;
       border: 1px solid var(--cp-border);
-      border-radius: 0.625rem;
-      background: var(--cp-surface);
+      border-radius: 999px;
+      padding: 10px 18px;
+      background: var(--cp-panel-strong);
       color: var(--cp-text);
       font-weight: 700;
+      transition: border-color 220ms ease, background 220ms ease, color 220ms ease, transform 220ms ease;
     }
 
     .button.primary {
@@ -199,8 +241,8 @@
     }
 
     .button:hover {
-      text-decoration: none;
       border-color: var(--cp-border-strong);
+      transform: translateY(-2px);
     }
 
     .button.primary:hover {
@@ -208,214 +250,397 @@
       background: var(--cp-accent-hover);
     }
 
-    .hero-side {
+    .showcase {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .panel {
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      background: var(--cp-panel-strong);
+      box-shadow: var(--cp-shadow);
+    }
+
+    .story-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
-      padding: 28px;
+      min-height: 520px;
+      padding: 34px;
+      overflow: hidden;
+    }
+
+    .story-card h2 {
+      max-width: 640px;
+      margin-bottom: 16px;
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      line-height: 0.96;
+      letter-spacing: -0.06em;
+    }
+
+    .story-card p {
+      max-width: 620px;
+      margin-bottom: 0;
+      color: var(--cp-text-muted);
+      font-size: 1.08rem;
+    }
+
+    .device-frame {
+      position: relative;
+      min-height: 520px;
+      padding: 18px;
+      overflow: hidden;
       background: var(--cp-bg-elevated);
     }
 
-    .metric {
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--cp-border);
+    .device-screen {
+      display: grid;
+      height: 100%;
+      min-height: 484px;
+      place-items: center;
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      background: var(--cp-surface);
+      transform: perspective(1000px) rotateX(calc(var(--my, 0) * -3deg)) rotateY(calc(var(--mx, 0) * 4deg));
+      transition: transform 450ms ease;
     }
 
-    .metric:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
+    .screen-stack {
+      display: grid;
+      gap: 14px;
+      width: min(420px, 82%);
     }
 
-    .metric strong {
+    .screen-row {
+      min-height: 76px;
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      background: var(--cp-surface-soft);
+      padding: 18px;
+    }
+
+    .screen-row strong {
       display: block;
-      font-size: 1.45rem;
-      line-height: 1.1;
+      margin-bottom: 4px;
+      font-size: 1.08rem;
     }
 
-    .metric span {
+    .screen-row span {
       color: var(--cp-text-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
-    .section {
-      margin-top: 28px;
+    .section-title {
+      max-width: 820px;
+      margin-bottom: 28px;
     }
 
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 16px;
+    .section-title h2 {
+      margin-bottom: 12px;
+      font-size: clamp(2.2rem, 5vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: -0.07em;
     }
 
-    h2 {
-      margin: 0;
-      font-size: clamp(1.5rem, 3vw, 2.1rem);
-      letter-spacing: -0.03em;
-    }
-
-    .section-heading p {
-      max-width: 520px;
-      margin: 0;
+    .section-title p {
+      margin-bottom: 0;
       color: var(--cp-text-muted);
+      font-size: 1.08rem;
     }
 
-    .grid {
+    .focus-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
 
-    .feature {
-      padding: 22px;
+    .focus-card {
+      min-height: 280px;
+      padding: 28px;
+      transition: transform 260ms ease, border-color 260ms ease, background 260ms ease;
     }
 
-    .feature h3 {
-      margin: 0 0 10px;
-      font-size: 1.05rem;
+    .focus-card:hover {
+      border-color: var(--cp-border-strong);
+      background: var(--cp-bg-elevated);
+      transform: translateY(-6px);
     }
 
-    .feature p {
-      margin: 0;
+    .focus-card h3 {
+      margin-bottom: 12px;
+      font-size: 1.38rem;
+      letter-spacing: -0.03em;
+    }
+
+    .focus-card p {
+      margin-bottom: 22px;
       color: var(--cp-text-muted);
     }
 
     .pill-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
+      gap: 8px;
     }
 
     .pill {
-      padding: 8px 11px;
       border: 1px solid var(--cp-border);
       border-radius: 999px;
+      padding: 7px 10px;
       background: var(--cp-surface-soft);
       color: var(--cp-text-muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
-    .project-list {
+    .project-strip {
       display: grid;
-      gap: 14px;
+      gap: 16px;
     }
 
-    .project {
+    .project-card {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 16px;
+      gap: 20px;
       align-items: center;
-      padding: 22px;
+      padding: 28px;
+      transition: transform 260ms ease, border-color 260ms ease;
     }
 
-    .project h3,
-    .project p {
-      margin: 0;
+    .project-card:hover {
+      border-color: var(--cp-border-strong);
+      transform: scale(1.01);
     }
 
-    .project p {
+    .project-card h3 {
+      margin-bottom: 6px;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+    }
+
+    .project-card p {
+      margin-bottom: 0;
       color: var(--cp-text-muted);
+    }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 22px;
+      align-items: center;
+      padding: 36px;
+    }
+
+    .contact-panel h2 {
+      margin-bottom: 10px;
+      font-size: clamp(2rem, 4vw, 3.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+    }
+
+    .contact-panel p {
+      margin-bottom: 0;
+      color: var(--cp-text-muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: end;
+      gap: 10px;
     }
 
     .footer {
-      margin-top: 36px;
-      padding-top: 20px;
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
       border-top: 1px solid var(--cp-border);
+      padding: 24px 0 40px;
       color: var(--cp-text-muted);
       font-size: 0.95rem;
     }
 
-    @media (max-width: 820px) {
-      .hero,
-      .grid {
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px) scale(0.98);
+      transition: opacity 720ms ease, transform 720ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 880px) {
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-content {
+        padding: 56px 0;
+      }
+
+      .showcase,
+      .focus-grid,
+      .project-card,
+      .contact-panel {
         grid-template-columns: 1fr;
       }
 
-      .hero-main {
-        padding: 28px;
+      .story-card,
+      .device-frame {
+        min-height: auto;
       }
 
-      .section-heading,
-      .project {
-        align-items: start;
-        grid-template-columns: 1fr;
+      .device-screen {
+        min-height: 380px;
+      }
+
+      .contact-actions {
+        justify-content: start;
       }
     }
   </style>
 </head>
 <body>
-  <main class="page">
-    <nav class="nav" aria-label="Primary navigation">
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
       <a class="brand" href="#top" aria-label="Aniket Shedge portfolio home">
         <span class="brand-mark">A</span>
         <span>Aniket Shedge</span>
       </a>
       <div class="nav-links">
+        <a href="#story">Story</a>
         <a href="#focus">Focus</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </div>
-    </nav>
+    </div>
+  </nav>
 
-    <section id="top" class="hero">
-      <div class="hero-main card">
+  <main>
+    <section id="top" class="section hero">
+      <div class="hero-content reveal">
+        <div class="hero-orb" aria-hidden="true"></div>
         <span class="eyebrow">Personal portfolio</span>
-        <h1>Building useful technology experiences with clarity and craft.</h1>
-        <p class="intro">
-          Hi, I am Aniket Shedge. This portfolio is a simple home for my work, projects,
-          and ways to connect. It is ready to customize with specific achievements,
-          case studies, and links.
+        <h1>Ideas, systems, and AI experiences that feel effortless.</h1>
+        <p class="hero-copy">
+          Hi, I am Aniket Shedge. I build clear, useful technology experiences across AI,
+          productivity, enablement, and community impact.
         </p>
-        <div class="actions">
-          <a class="button primary" href="#projects">View projects</a>
-          <a class="button" href="https://github.com/AniketShedge3">GitHub profile</a>
-          <a class="button" href="https://www.linkedin.com/in/human-amped-aniket-shedge/">LinkedIn profile</a>
+        <div class="hero-actions">
+          <a class="button primary" href="#story">Explore the work</a>
+          <a class="button" href="https://github.com/AniketShedge3">GitHub</a>
+          <a class="button" href="https://www.linkedin.com/in/human-amped-aniket-shedge/">LinkedIn</a>
         </div>
       </div>
-      <aside class="hero-side card" aria-label="Portfolio highlights">
-        <div class="metric">
-          <strong>Product-minded</strong>
-          <span>Focused on outcomes, adoption, and measurable impact.</span>
+    </section>
+
+    <section id="story" class="section showcase">
+      <article class="story-card panel reveal">
+        <div>
+          <span class="eyebrow">Approach</span>
+          <h2>Simple on the surface. Thoughtful underneath.</h2>
+          <p>
+            I focus on turning complex workflows into approachable experiences:
+            practical guidance, repeatable playbooks, polished demos, and support
+            that helps people adopt new tools with confidence.
+          </p>
         </div>
-        <div class="metric">
-          <strong>Hands-on</strong>
-          <span>Comfortable turning ideas into working demos and tools.</span>
+        <div class="pill-list" aria-label="Core strengths">
+          <span class="pill">AI enablement</span>
+          <span class="pill">Productivity systems</span>
+          <span class="pill">Technical storytelling</span>
+          <span class="pill">Community impact</span>
         </div>
-        <div class="metric">
-          <strong>Collaborative</strong>
-          <span>Clear communication across technical and business audiences.</span>
+      </article>
+
+      <aside class="device-frame panel reveal" style="--delay: 120ms" aria-label="Experience preview">
+        <div class="device-screen">
+          <div class="screen-stack">
+            <div class="screen-row">
+              <strong>Design the workflow</strong>
+              <span>Start with the outcome, remove friction, and make next steps obvious.</span>
+            </div>
+            <div class="screen-row">
+              <strong>Build the proof</strong>
+              <span>Create demos, guidance, and assets that make the idea tangible.</span>
+            </div>
+            <div class="screen-row">
+              <strong>Scale the learning</strong>
+              <span>Turn one success into repeatable patterns for teams and partners.</span>
+            </div>
+          </div>
         </div>
       </aside>
     </section>
 
     <section id="focus" class="section">
-      <div class="section-heading">
-        <h2>Focus areas</h2>
-        <p>Use this section to highlight the themes that best represent your work.</p>
+      <div class="section-title reveal">
+        <span class="eyebrow">Focus areas</span>
+        <h2>Built around outcomes, adoption, and clarity.</h2>
+        <p>Three areas anchor the portfolio and can grow into deeper case studies over time.</p>
       </div>
-      <div class="grid">
-        <article class="feature card">
+
+      <div class="focus-grid">
+        <article class="focus-card panel reveal">
           <h3>AI and productivity</h3>
-          <p>Designing workflows and guidance that help people get meaningful value from modern AI tools.</p>
+          <p>Designing prompts, workflows, and learning paths that help people get practical value from AI tools.</p>
           <div class="pill-list">
             <span class="pill">Prompting</span>
             <span class="pill">Enablement</span>
             <span class="pill">Adoption</span>
           </div>
         </article>
-        <article class="feature card">
+
+        <article class="focus-card panel reveal" style="--delay: 120ms">
           <h3>Technical problem solving</h3>
-          <p>Breaking down complex problems, building practical solutions, and documenting repeatable patterns.</p>
+          <p>Breaking down ambiguous problems, creating working demos, and documenting repeatable solutions.</p>
           <div class="pill-list">
             <span class="pill">Automation</span>
             <span class="pill">Troubleshooting</span>
             <span class="pill">Documentation</span>
           </div>
         </article>
-        <article class="feature card">
+
+        <article class="focus-card panel reveal" style="--delay: 240ms">
           <h3>Community impact</h3>
           <p>Sharing knowledge through sessions, playbooks, and hands-on support for teams and partners.</p>
           <div class="pill-list">
@@ -428,48 +653,70 @@
     </section>
 
     <section id="projects" class="section">
-      <div class="section-heading">
-        <h2>Selected projects</h2>
-        <p>Replace these examples with links to your GitHub repos, demos, or write-ups.</p>
+      <div class="section-title reveal">
+        <span class="eyebrow">Selected work</span>
+        <h2>A portfolio designed to grow with real examples.</h2>
+        <p>These cards can become links to GitHub repos, demos, write-ups, and measurable impact stories.</p>
       </div>
-      <div class="project-list">
-        <article class="project card">
+
+      <div class="project-strip">
+        <article class="project-card panel reveal">
           <div>
-            <h3>Portfolio site</h3>
-            <p>A responsive GitHub Pages portfolio built with semantic HTML, clean CSS, and dark-mode support.</p>
+            <h3>Portfolio experience</h3>
+            <p>A responsive GitHub Pages site with cinematic sections, motion, dark-mode support, and accessible fallbacks.</p>
           </div>
           <a class="button" href="https://github.com/AniketShedge3">Open GitHub</a>
         </article>
-        <article class="project card">
+
+        <article class="project-card panel reveal" style="--delay: 120ms">
           <div>
-            <h3>Impact playbook</h3>
-            <p>A place to collect reusable guidance, lessons learned, and examples from high-impact work.</p>
+            <h3>AI impact playbook</h3>
+            <p>A future space for reusable guidance, adoption patterns, and practical examples from high-impact work.</p>
           </div>
-          <a class="button" href="#contact">Add details</a>
+          <a class="button" href="#contact">Discuss</a>
         </article>
       </div>
     </section>
 
     <section id="contact" class="section">
-      <div class="section-heading">
-        <h2>Contact</h2>
-        <p>Connect through GitHub or LinkedIn.</p>
-      </div>
-      <div class="grid">
-        <article class="feature card">
-          <h3>Find me on GitHub</h3>
-          <p><a href="https://github.com/AniketShedge3">github.com/AniketShedge3</a></p>
-        </article>
-        <article class="feature card">
-          <h3>Connect on LinkedIn</h3>
-          <p><a href="https://www.linkedin.com/in/human-amped-aniket-shedge/">linkedin.com/in/human-amped-aniket-shedge</a></p>
-        </article>
+      <div class="contact-panel panel reveal">
+        <div>
+          <span class="eyebrow">Contact</span>
+          <h2>Let us build something useful.</h2>
+          <p>Connect through GitHub or LinkedIn.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="button primary" href="https://www.linkedin.com/in/human-amped-aniket-shedge/">LinkedIn profile</a>
+          <a class="button" href="https://github.com/AniketShedge3">GitHub profile</a>
+        </div>
       </div>
     </section>
-
-    <footer class="footer">
-      <span>© 2026 Aniket Shedge. Built for GitHub Pages.</span>
-    </footer>
   </main>
+
+  <footer class="footer">
+    <span>© 2026 Aniket Shedge. Built for GitHub Pages.</span>
+  </footer>
+
+  <script>
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+    const updatePointer = (event) => {
+      const x = (event.clientX / window.innerWidth - 0.5).toFixed(3);
+      const y = (event.clientY / window.innerHeight - 0.5).toFixed(3);
+      document.documentElement.style.setProperty("--mx", x);
+      document.documentElement.style.setProperty("--my", y);
+    };
+
+    window.addEventListener("pointermove", updatePointer, { passive: true });
+  </script>
 </body>
 </html>
